@@ -345,7 +345,7 @@ Start polling the Nexus url as follow:
     package examples;
     
     import java.util.concurrent.TimeUnit;
-    import com.github.drapostolos.rp4j.DirectoryPoller;
+    import com.github.drapostolos.rdp4j.DirectoryPoller;
     
     public class NexusExample {
         
