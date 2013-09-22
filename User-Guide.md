@@ -132,7 +132,7 @@ Another example that showcase a few more configuration possibilities:
     import java.io.File;
     import java.util.concurrent.TimeUnit;
     
-    import com.github.drapostolos.rp4j.DirectoryPoller;
+    import com.github.drapostolos.rdp4j.DirectoryPoller;
     import com.github.drapostolos.rdp4j.RegexFileFilter;
     import com.github.drapostolos.rdp4j.JavaIoFileAdapter;
     
@@ -156,11 +156,11 @@ Another example that showcase a few more configuration possibilities:
                 .start();
                 
                 /* 
-                 * while sleeping here, manually add/remove/modify files
-                 * in the "C:\\temp\\watched" directory and watch the output 
-                 * in the console window. 
+                 * while sleeping here, manually add/remove/modify files,
+                 * that matches the RegexFileFilter, in the "C:\\temp\\watched" 
+                 * directory and watch the output in the console window. 
                  */
-                TimeUnit.MINUTES.sleep(2);
+                TimeUnit.MINUTES.sleep(5);
                 
                 dp.stop();
         }
