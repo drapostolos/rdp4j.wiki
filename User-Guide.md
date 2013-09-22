@@ -1,6 +1,6 @@
-## Abstract Directory Poller for Java (ADP4J)
+## Remote Directory Poller for Java (RDP4J)
 
-This library (adp4j) is not yet in a stable version (However, non-backward compatible changes will be kept to a minimun, if any at all). Any user comments are highly welcome!
+This library (RDP4J) is not yet in a stable version (However, non-backward compatible changes will be kept to a minimum, if any at all). Any user comments are highly welcome!
 
 This library is a Java [SPI](http://en.wikipedia.org/wiki/Service_provider_interface) for listening on REMOTE directories for events such as:
 * File Added
@@ -9,9 +9,9 @@ This library is a Java [SPI](http://en.wikipedia.org/wiki/Service_provider_inter
 * Raise and Cease of I/O errors.
 
 
-The remote directory can be on a remote file-system accessed by Ftp/Http/Ssh/Telnet (etc.). In other words it's a directory which the client has no control of and therefor polling for its state is the only option.
+The remote directory can be on a remote file-system accessed by Ftp/Http/Ssh/Telnet (etc.). In other words it's a directory which the client has no control of and therefor polling for its changes is the only option.
 
-The ADP4J library handles the actual polling and event notification mechanism. The client needs to implement the two interfaces below, to provide the means of listing files on the remote directory.
+The RDP4J library handles the actual polling and event notification mechanism. The client needs to implement the two interfaces below, to provide the means of listing files on the remote directory.
     
     public interface PolledDirectory {
         Set<FileElement> listFiles() throws IOException;
@@ -30,16 +30,16 @@ See below for Usage Examples.
 Latest javadoc is [here] (http://www.labelscans.com/javadoc/latest/apidocs/).
 
 ### You got Questions/Feedback/Requests?
-Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/adp4j/issues), for any communication. Please label the issues accordingly: question, bug, enhancement etc.
+Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/rdp4j/issues), for any communication. Please label the issues accordingly: question, bug, enhancement etc.
 
 ### Maven artifact
-adp4j is deployed in maven central repository: https://oss.sonatype.org/. 
+RDP4J is deployed in maven central repository: https://oss.sonatype.org/. 
 Add the following in your pom.xml:
 
     <dependency>
         <groupId>com.github.drapostolos</groupId>
-        <artifactId>adp4j</artifactId>
-        <version>0.0.6</version>
+        <artifactId>rdp4j</artifactId>
+        <version>0.0.7</version>
     </dependency>
 
 ### Logging
@@ -61,8 +61,8 @@ a directory on your local file-system.
     
     import java.io.File;
     import java.util.concurrent.TimeUnit;
-    import com.github.drapostolos.adp4j.core.DirectoryPoller;
-    import com.github.drapostolos.adp4j.local.filesystem.JavaIoFileAdapter;
+    import com.github.drapostolos.rdp4j.DirectoryPoller;
+    import com.github.drapostolos.rdp4j.JavaIoFileAdapter;
     
     public class JavaIoFileExample {
     
@@ -83,11 +83,11 @@ a directory on your local file-system.
         }
     }
 
-Where `MyListener` implements the `DirectoryListener`, `IoErrorListener`, `InitialContentListener` callback interfaces. See below chapter for list off all callback/listener interfaces. Here is the implementation of `MyListener`:
+Where `MyListener` implements the `DirectoryListener`, `IoErrorListener`, `InitialContentListener` callback interfaces. See below chapter for list off all callback/listener interfaces available. Here is the implementation of `MyListener`:
 
     package examples;
 
-    import com.github.drapostolos.adp4j.core.*;
+    import com.github.drapostolos.rdp4j.*;
     
     public class MyListener implements DirectoryListener, IoErrorListener, InitialContentListener {
         
@@ -132,9 +132,9 @@ Another example that showcase a few more configuration possibilities:
     import java.io.File;
     import java.util.concurrent.TimeUnit;
     
-    import com.github.drapostolos.adp4j.core.DirectoryPoller;
-    import com.github.drapostolos.adp4j.core.RegexFileFilter;
-    import com.github.drapostolos.adp4j.local.filesystem.JavaIoFileAdapter;
+    import com.github.drapostolos.rp4j.DirectoryPoller;
+    import com.github.drapostolos.rdp4j.RegexFileFilter;
+    import com.github.drapostolos.rdp4j.JavaIoFileAdapter;
     
     public class JavaIoFileExample2 {
         
@@ -166,34 +166,34 @@ Another example that showcase a few more configuration possibilities:
         }
     }
 
-### Adp4jListeners
-Here are the current available callback/listener interfaces (see All Known Subinterfaces in [javadoc] (http://www.labelscans.com/javadoc/latest/apidocs/com/github/drapostolos/adp4j/core/Adp4jListener.html))
+### Rdp4jListeners
+Here are the current available callback/listener interfaces (see All Known Subinterfaces in [javadoc] (http://www.labelscans.com/javadoc/latest/apidocs/com/github/drapostolos/rdp4j/Rdp4jListener.html))
 
-    public interface DirectoryListener extends Adp4jListener{
+    public interface DirectoryListener extends Rdp4jListener{
         void fileAdded(FileAddedEvent event);
         void fileRemoved(FileRemovedEvent event);
         void fileModified(FileModifiedEvent event);
     }
 .
 
-    public interface DirectoryPollerListener extends Adp4jListener{
+    public interface DirectoryPollerListener extends Rdp4jListener{
         void beforeStart(BeforeStartEvent event);
         void afterStop(AfterStopEvent event);
     }
 .
 
-    public interface InitialContentListener extends Adp4jListener{
+    public interface InitialContentListener extends Rdp4jListener{
         void initialContent(InitialContentEvent event);
     }
 .
 
-    public interface IoErrorListener extends Adp4jListener{
+    public interface IoErrorListener extends Rdp4jListener{
         void ioErrorRaised(IoErrorRaisedEvent event);
         void ioErrorCeased(IoErrorCeasedEvent event);
     }
 .
 
-    public interface PollCycleListener extends Adp4jListener{
+    public interface PollCycleListener extends Rdp4jListener{
         void beforePollingCycle(BeforePollingCycleEvent event);
         void afterPollingCycle(AfterPollingCycleEvent event);
     }
@@ -214,8 +214,8 @@ Start polling FTP server as follow:
     package examples;
     
     import java.util.concurrent.TimeUnit;
-    import com.github.drapostolos.adp4j.core.DirectoryPoller;
-    import com.github.drapostolos.adp4j.spi.PolledDirectory;
+    import com.github.drapostolos.rdp4j.DirectoryPoller;
+    import com.github.drapostolos.rdp4j.spi.PolledDirectory;
     
     public class FtpExample {
         
@@ -251,8 +251,8 @@ Where `FtpDirectory` is as follow:
     import org.apache.commons.net.ftp.FTPFile;
     import org.apache.commons.net.ftp.FTPReply;
     
-    import com.github.drapostolos.adp4j.spi.FileElement;
-    import com.github.drapostolos.adp4j.spi.PolledDirectory;
+    import com.github.drapostolos.rdp4j.spi.FileElement;
+    import com.github.drapostolos.rdp4j.spi.PolledDirectory;
     
     public class FtpDirectory implements PolledDirectory{
         private String host;
@@ -303,7 +303,7 @@ Where `FtpFile` is as follow:
     
     import java.io.IOException;
     import org.apache.commons.net.ftp.FTPFile;
-    import com.github.drapostolos.adp4j.spi.FileElement;
+    import com.github.drapostolos.rdp4j.spi.FileElement;
     
     public class FtpFile implements FileElement{
         private final FTPFile file;
@@ -345,7 +345,7 @@ Start polling the Nexus url as follow:
     package examples;
     
     import java.util.concurrent.TimeUnit;
-    import com.github.drapostolos.adp4j.core.DirectoryPoller;
+    import com.github.drapostolos.rp4j.DirectoryPoller;
     
     public class NexusExample {
         
@@ -376,8 +376,8 @@ Where `NexusDirectory` is as follow:
     import java.text.ParseException;
     import java.util.Scanner;
     import java.util.Set;
-    import com.github.drapostolos.adp4j.spi.FileElement;
-    import com.github.drapostolos.adp4j.spi.PolledDirectory;
+    import com.github.drapostolos.rdp4j.spi.FileElement;
+    import com.github.drapostolos.rdp4j.spi.PolledDirectory;
     
     public class NexusDirectory implements PolledDirectory{
         private URL nexusUrl;
@@ -414,7 +414,7 @@ Where `NexusHtmlParser` is as follow:
     import java.util.Set;
     import java.util.regex.Matcher;
     import java.util.regex.Pattern;
-    import com.github.drapostolos.adp4j.spi.FileElement;
+    import com.github.drapostolos.rdp4j.spi.FileElement;
     
     public class NexusHtmlParser {
         private static final Pattern pattern = Pattern.compile("<a href=\"(http.*?)\">(.*?)</a>\\s+</td>\\s+<td>(.*?)\\s+</td>", Pattern.DOTALL);
@@ -446,7 +446,7 @@ Where `NexusFile` is as follow:
     
     import java.io.IOException;
     import java.util.Date;
-    import com.github.drapostolos.adp4j.spi.FileElement;
+    import com.github.drapostolos.rdp4j.spi.FileElement;
     
     public class NexusFile implements FileElement{
         private String path;
