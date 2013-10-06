@@ -39,7 +39,7 @@ Add the following in your pom.xml:
     <dependency>
         <groupId>com.github.drapostolos</groupId>
         <artifactId>rdp4j</artifactId>
-        <version>0.0.7</version>
+        <version>0.0.8</version>
     </dependency>
 
 ### Logging
