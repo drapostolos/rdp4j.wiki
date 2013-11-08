@@ -1,6 +1,6 @@
 ## Remote Directory Poller for Java (**rdp4j**)
 
-This library (**rdp4j**) is not yet in a stable version (However, non-backward compatible changes will be kept to a minimum, if any at all). Any user [comments] (https://github.com/drapostolos/rdp4j/wiki/User-Guide#you-got-questionsfeedbackrequests) are highly welcome!
+This library (**rdp4j**) is not yet in a stable version (However, non-backward compatible changes will be kept to a minimum, if any at all). Any user [comments] (https://github.com/drapostolos/rdp4j/wiki/User-Guide#you-got-questionsfeedbackrequests) or contributions are highly welcome!
 
 This library is a Java [SPI](http://en.wikipedia.org/wiki/Service_provider_interface) for listening on REMOTE directories for events such as:
 * File Added
