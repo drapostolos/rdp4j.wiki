@@ -1,6 +1,6 @@
-## Remote Directory Poller for Java (RDP4J)
+## Remote Directory Poller for Java (**rdp4j**)
 
-This library (RDP4J) is not yet in a stable version (However, non-backward compatible changes will be kept to a minimum, if any at all). Any user [comments] (https://github.com/drapostolos/rdp4j/wiki/User-Guide#you-got-questionsfeedbackrequests) are highly welcome!
+This library (**rdp4j**) is not yet in a stable version (However, non-backward compatible changes will be kept to a minimum, if any at all). Any user [comments] (https://github.com/drapostolos/rdp4j/wiki/User-Guide#you-got-questionsfeedbackrequests) are highly welcome!
 
 This library is a Java [SPI](http://en.wikipedia.org/wiki/Service_provider_interface) for listening on REMOTE directories for events such as:
 * File Added
@@ -11,7 +11,7 @@ This library is a Java [SPI](http://en.wikipedia.org/wiki/Service_provider_inter
 
 The remote directory can be on a remote file-system accessed by Ftp/Http/Ssh/Telnet (etc.). In other words it's a directory which the client has no control of and therefor polling for its changes is the only option.
 
-The RDP4J library handles the actual polling and event notification mechanism. The client needs to implement the two interfaces below, to provide the means of listing files on the remote directory.
+The **rdp4j** library handles the actual polling and event notification mechanism. The client needs to implement the two interfaces below, to provide the means of listing files on the remote directory.
     
     public interface PolledDirectory {
         Set<FileElement> listFiles() throws IOException;
@@ -33,7 +33,7 @@ Latest javadoc is [here] (http://www.labelscans.com/javadoc/latest/apidocs/).
 Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/rdp4j/issues), for any communication. Please label the issues accordingly: bug, enhancement-request, other.
 
 ### Maven artifact
-RDP4J is deployed in maven central repository: https://oss.sonatype.org/. 
+**rdp4j** is deployed in maven central repository: https://oss.sonatype.org/. 
 Add the following in your pom.xml:
 
     <dependency>
