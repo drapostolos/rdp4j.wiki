@@ -13,16 +13,19 @@ The remote directory can be on a remote file-system accessed by Ftp/Http/Ssh/Tel
 
 The **rdp4j** library handles the actual polling and event notification mechanism. The client needs to implement the two interfaces below, to provide the means of listing files on the remote directory.
     
+```java
     public interface PolledDirectory {
         Set<FileElement> listFiles() throws IOException;
     }
-.
+```
 
+```java
     public interface FileElement {
         long lastModified() throws IOException;
         boolean isDirectory();
         String getName();
     }
+```
 
 See below for Usage Examples.
 
