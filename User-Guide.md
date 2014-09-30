@@ -39,11 +39,13 @@ Please create a "new issue" in the issue tracker [here at github](https://github
 **rdp4j** is deployed in maven central repository: https://oss.sonatype.org/. 
 Add the following in your pom.xml:
 
+```xml
     <dependency>
         <groupId>com.github.drapostolos</groupId>
         <artifactId>rdp4j</artifactId>
         <version>0.0.8</version>
     </dependency>
+```
 
 ### Logging
 SLF4J is used as logging system. Clients needs to configure it according to: [SLF4J Manual](http://www.slf4j.org/manual.html#projectDep)
@@ -60,6 +62,7 @@ which implements the two interfaces above: `PolledDirectory` and `FileElement`. 
 The below example, monitors a directory on your local file system. Replace the `"C:\\temp\\watched"` with
 a directory on your local file-system.
 
+```java
     package examples;
     
     import java.io.File;
@@ -85,9 +88,11 @@ a directory on your local file-system.
             dp.stop();
         }
     }
+```
 
 Where `MyListener` implements the `DirectoryListener`, `IoErrorListener`, `InitialContentListener` callback interfaces. See below chapter for list off all callback/listener interfaces available. Here is the implementation of `MyListener`:
 
+```java
     package examples;
 
     import com.github.drapostolos.rdp4j.*;
@@ -125,11 +130,13 @@ Where `MyListener` implements the `DirectoryListener`, `IoErrorListener`, `Initi
             System.out.println("initial Content: ^");
         }
     }
+```
 
 ### Java File Adapter - continued.
 
 Another example that showcase a few more configuration possibilities:
 
+```java
     package examples;
     
     import java.io.File;
@@ -168,52 +175,62 @@ Another example that showcase a few more configuration possibilities:
                 dp.stop();
         }
     }
+```
 
 ### Rdp4jListeners
 Here are the current available callback/listener interfaces (see All Known Subinterfaces in [javadoc] (http://www.labelscans.com/javadoc/latest/apidocs/com/github/drapostolos/rdp4j/Rdp4jListener.html))
 
+```java
     public interface DirectoryListener extends Rdp4jListener{
         void fileAdded(FileAddedEvent event);
         void fileRemoved(FileRemovedEvent event);
         void fileModified(FileModifiedEvent event);
     }
-.
+```
 
+```java
     public interface DirectoryPollerListener extends Rdp4jListener{
         void beforeStart(BeforeStartEvent event);
         void afterStop(AfterStopEvent event);
     }
-.
+```
 
+```java
     public interface InitialContentListener extends Rdp4jListener{
         void initialContent(InitialContentEvent event);
     }
-.
+```
 
+```java
     public interface IoErrorListener extends Rdp4jListener{
         void ioErrorRaised(IoErrorRaisedEvent event);
         void ioErrorCeased(IoErrorCeasedEvent event);
     }
-.
+```
 
+```java
     public interface PollCycleListener extends Rdp4jListener{
         void beforePollingCycle(BeforePollingCycleEvent event);
         void afterPollingCycle(AfterPollingCycleEvent event);
     }
+```
 
 ### FtpPolledDirectory
 Here is a real life implementation using apache commons-net FtpClient. 
 Add this in your pom.xml:
 
+```xml
     <dependency>
         <groupId>commons-net</groupId>
         <artifactId>commons-net</artifactId>
         <version>3.3</version>
         <scope>test</scope>
     </dependency>
+```
 
 Start polling FTP server as follow:
 
+```java
     package examples;
     
     import java.util.concurrent.TimeUnit;
@@ -241,9 +258,11 @@ Start polling FTP server as follow:
             dp.stop();
         }
     }
+```
 
 Where `FtpDirectory` is as follow:
 
+```java
     package examples;
     
     import java.io.IOException;
@@ -299,9 +318,11 @@ Where `FtpDirectory` is as follow:
             }
         }
     }
+```
 
 Where `FtpFile` is as follow:
 
+```java
     package examples;
     
     import java.io.IOException;
@@ -339,12 +360,14 @@ Where `FtpFile` is as follow:
             return file.toString();
         }
     }
+```
 
 ### HttpPolledDirectory
 Here is a real life implementation using HTTP to monitor a nexus repository.
 
 Start polling the Nexus url as follow:
    
+```java
     package examples;
     
     import java.util.concurrent.TimeUnit;
@@ -367,9 +390,11 @@ Start polling the Nexus url as follow:
             dp.stop();
         }
     }
+```
 
 Where `NexusDirectory` is as follow:
 
+```java
     package examples;
     
     import java.io.IOException;
@@ -405,9 +430,11 @@ Where `NexusDirectory` is as follow:
             }
         }
     }
+```
 
 Where `NexusHtmlParser` is as follow:
 
+```java
     package examples;
     
     import java.text.ParseException;
@@ -442,9 +469,11 @@ Where `NexusHtmlParser` is as follow:
             return result;
         }
     }
+```
 
 Where `NexusFile` is as follow:
 
+```java
     package examples;
     
     import java.io.IOException;
@@ -482,3 +511,4 @@ Where `NexusFile` is as follow:
             return new Date(lastModified) + " " + path;
         }
     }
+```
