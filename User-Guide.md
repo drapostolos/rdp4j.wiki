@@ -33,7 +33,7 @@ See below for Usage Examples.
 Latest javadoc is [here] (http://www.labelscans.com/javadoc/latest/apidocs/).
 
 ### You got Questions/Feedback/Requests?
-Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/rdp4j/issues), for any communication. Please label the issues accordingly: bug, enhancement-request, other.
+Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/rdp4j/issues), for any communication. 
 
 ### Maven artifact
 **rdp4j** is deployed in maven central repository: https://oss.sonatype.org/. 
