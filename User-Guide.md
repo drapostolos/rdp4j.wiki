@@ -362,6 +362,12 @@ Where `FtpFile` is as follow:
     }
 ```
 
+### SftPolledDirectory
+Have a look at this github repository for an example of SFTP.
+[https://github.com/OhadR/rdp4j-client/tree/master/src/main/java/example/sftp](https://github.com/OhadR/rdp4j-client/tree/master/src/main/java/example/sftp)https://github.com/OhadR/rdp4j-client/tree/master/src/main/java/example/sftp
+
+Thanks @OhadR !
+
 ### HttpPolledDirectory
 Here is a real life implementation using HTTP to monitor a nexus repository.
 
