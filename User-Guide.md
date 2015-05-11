@@ -362,7 +362,7 @@ Where `FtpFile` is as follow:
     }
 ```
 
-### SftPolledDirectory
+### SftpPolledDirectory
 Have a look at this github repository for an example of SFTP. 
 
 <https://github.com/OhadR/rdp4j-client/tree/master/src/main/java/example/sftp>
