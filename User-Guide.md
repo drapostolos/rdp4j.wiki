@@ -240,8 +240,8 @@ Start polling FTP server as follow:
     public class FtpExample {
         
         public static void main(String[] args) throws Exception {
-            String host = "ftp.mozilla.org";
-            String workingDirectory = "pub/addons";
+            String host = "ftp.cs.brown.edu";
+            String workingDirectory = "pub/papers/compgeo/jgaa/accepted/2002/CVS";
             String username = "anonymous";
             String password = "anonymous";
             PolledDirectory polledDirectory = new FtpDirectory(host, workingDirectory, username, password);
