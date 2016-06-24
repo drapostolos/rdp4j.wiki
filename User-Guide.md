@@ -55,6 +55,7 @@ compile 'com.github.drapostolos:rdp4j:0.2.1'
 **Version 0.2.1**
 * New features, enhancements:  
     * Issue [#3 Making start()/stop() non-blocking] (../issues/3) 
+    * Issue [#13 Switch to gradle ] (../issues/13)
 * Bugfixes: 
     * Fixed issue [#9 DirectoryPoller exposed prematurely in BeforeStartEvent] (../issues/9)
     * Fixed issue [#8 DirectoryPoller hangs if stop() method called from within a Listener] (../issues/8)
