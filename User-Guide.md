@@ -54,14 +54,15 @@ compile 'com.github.drapostolos:rdp4j:0.2.1'
 ### Change Log
 **Version 0.2.1**
 * New features, enhancements:  
-    * Issue #3 (Making start()/stop() non-blocking) 
+    * Issue [#3] (Making start()/stop() non-blocking) 
 * Bugfixes: 
-    * Fixed issue #9 (DirectoryPoller exposed prematurely in BeforeStartEvent)
-    * Fixed issue #8 (DirectoryPoller hangs if stop() method called from within a Listener)
-    * Fixed issue #7 (Internal ExecutorService is never shutdown)
+    * Fixed issue [#9 DirectoryPoller exposed prematurely in BeforeStartEvent] (../issues/9)
+    * Fixed issue [#8] (DirectoryPoller hangs if stop() method called from within a Listener)
+    * Fixed issue [#7] (Internal ExecutorService is never shutdown)
 
 **
 **Version 0.0.8**
+
 First version
 
 ### Logging
