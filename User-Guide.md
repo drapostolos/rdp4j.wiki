@@ -1,13 +1,12 @@
 ## Remote Directory Poller for Java (**rdp4j**)
 
-This library (**rdp4j**) is not yet in a stable version (However, non-backward compatible changes will be kept to a minimum, if any at all). Any user [comments] (https://github.com/drapostolos/rdp4j/wiki/User-Guide#you-got-questionsfeedbackrequests) or contributions are highly welcome!
-
 This library is a Java [SPI](http://en.wikipedia.org/wiki/Service_provider_interface) for listening on REMOTE directories for events such as:
 * File Added
 * File Modified
 * File Removed
 * Raise and Cease of I/O errors.
 
+Any user [comments] (https://github.com/drapostolos/rdp4j/wiki/User-Guide#you-got-questionsfeedbackrequests) or contributions are highly welcome!
 
 The remote directory can be on a remote file-system accessed by Ftp/Http/Ssh/Telnet (etc.). In other words it's a directory which the client has no control of and therefor polling for its changes is the only option.
 
@@ -43,8 +42,13 @@ Add the following in your pom.xml:
     <dependency>
         <groupId>com.github.drapostolos</groupId>
         <artifactId>rdp4j</artifactId>
-        <version>0.0.8</version>
+        <version>0.2.1</version>
     </dependency>
+```
+
+gradle:
+```
+compile 'com.github.drapostolos:rdp4j:0.2.1'
 ```
 
 ### Logging
