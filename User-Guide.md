@@ -318,6 +318,7 @@ Where `FtpDirectory` is as follow:
                     throw new IOException("Exception when connecting to FTP Server: " + ftp);
                 }
                 ftp.login(username, password);
+                ftp.changeWorkingDirectory(workingDirectory);
                 
                 Set<FileElement> result = new LinkedHashSet<FileElement>();
                 for(FTPFile file : ftp.listFiles(workingDirectory)){
