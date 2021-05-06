@@ -332,7 +332,7 @@ Where `FtpDirectory` is as follow:
                     if(ftp.isConnected()) {
                         ftp.disconnect();
                     }
-                } catch(Throwable ioe) {
+                } catch(Throwable t) {
                     // do nothing
                 }
             }
