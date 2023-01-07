@@ -6,7 +6,7 @@ This library is a Java [SPI](http://en.wikipedia.org/wiki/Service_provider_inter
 * File Removed
 * Raise and Cease of I/O errors.
 
-Any user [comments] (https://github.com/drapostolos/rdp4j/wiki/User-Guide#you-got-questionsfeedbackrequests) or contributions are highly welcome!
+Any user [comments](https://github.com/drapostolos/rdp4j/wiki/User-Guide#you-got-questionsfeedbackrequests) or contributions are highly welcome!
 
 The remote directory can be on a remote file-system accessed by Ftp/Http/Ssh/Telnet (etc.). In other words it's a directory which the client has no control of and therefor polling for its changes is the only option.
 
@@ -29,7 +29,7 @@ The **rdp4j** library handles the actual polling and event notification mechanis
 See below for Usage Examples.
 
 ### API-DOCS
-Latest javadoc is [here] (http://www.labelscans.com/javadoc/latest/apidocs/).
+Latest javadoc is [here](http://www.labelscans.com/javadoc/latest/apidocs/).
 
 ### You got Questions/Feedback/Requests?
 Please create a "new issue" in the issue tracker [here at github](https://github.com/drapostolos/rdp4j/issues), for any communication. 
@@ -54,12 +54,12 @@ compile 'com.github.drapostolos:rdp4j:0.2.1'
 ### Change Log
 **Version 0.2.1**
 * New features, enhancements:  
-    * Issue [#3 Making start()/stop() non-blocking] (../issues/3) 
-    * Issue [#13 Switch to gradle ] (../issues/13)
+    * Issue [#3 Making start()/stop() non-blocking](../issues/3) 
+    * Issue [#13 Switch to gradle ](../issues/13)
 * Bugfixes: 
-    * Fixed issue [#9 DirectoryPoller exposed prematurely in BeforeStartEvent] (../issues/9)
-    * Fixed issue [#8 DirectoryPoller hangs if stop() method called from within a Listener] (../issues/8)
-    * Fixed issue [#7 Internal ExecutorService is never shutdown] (../issues/7)
+    * Fixed issue [#9 DirectoryPoller exposed prematurely in BeforeStartEvent](../issues/9)
+    * Fixed issue [#8 DirectoryPoller hangs if stop() method called from within a Listener](../issues/8)
+    * Fixed issue [#7 Internal ExecutorService is never shutdown](../issues/7)
 
 **
 **Version 0.0.8**
@@ -197,7 +197,7 @@ Another example that showcase a few more configuration possibilities:
 ```
 
 ### Rdp4jListeners
-Here are the current available callback/listener interfaces (see All Known Subinterfaces in [javadoc] (http://www.labelscans.com/javadoc/latest/apidocs/com/github/drapostolos/rdp4j/Rdp4jListener.html))
+Here are the current available callback/listener interfaces (see All Known Subinterfaces in [javadoc](http://www.labelscans.com/javadoc/latest/apidocs/com/github/drapostolos/rdp4j/Rdp4jListener.html))
 
 ```java
     public interface DirectoryListener extends Rdp4jListener{
