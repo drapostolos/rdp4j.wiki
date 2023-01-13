@@ -70,7 +70,8 @@ First version
 SLF4J is used as logging system. Clients needs to configure it according to: [SLF4J Manual](http://www.slf4j.org/manual.html#projectDep)
 
 ### FAQ
-comming...
+Q: Can the current state of a DirectoryPoller be persisted? and later picked up be another DirectoryPoller instance (different JVM)?
+A: Yes, as of version 0.3.0
 
 ## Usage Examples
 
@@ -388,6 +389,14 @@ Have a look at this github repository for an example of SFTP.
 <https://github.com/OhadR/rdp4j-client/tree/master/src/main/java/example/sftp>
 
 Thanks [OhadR](https://github.com/OhadR) for this example!
+
+### Default State Persister
+There is a defaullt persisting mechanism, that can persist the state of each `PolledDirectory` to file, which can later be used by another instance of the `DirectoryPoller` (in a different JVM for example).
+
+Usage Example:
+```java
+
+``` 
 
 ### HttpPolledDirectory
 Here is a real life implementation using HTTP to monitor a nexus repository.
