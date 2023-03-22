@@ -48,7 +48,7 @@ Add the following in your pom.xml:
 
 gradle.build:
 ```
-compile 'com.github.drapostolos:rdp4j:0.2.1'
+implementation 'com.github.drapostolos:rdp4j:0.2.1'
 ```
 
 ### Change Log
