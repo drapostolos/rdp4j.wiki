@@ -36,30 +36,37 @@ Please create a "new issue" in the issue tracker [here at github](https://github
 
 ### Maven artifact
 **rdp4j** is deployed in maven central repository: https://oss.sonatype.org/. 
-Add the following in your pom.xml:
+Add the following in your 
+
+pom.xml:
 
 ```xml
     <dependency>
         <groupId>com.github.drapostolos</groupId>
         <artifactId>rdp4j</artifactId>
-        <version>0.2.1</version>
+        <version>0.3.0</version>
     </dependency>
 ```
 
 gradle.build:
 ```
-implementation 'com.github.drapostolos:rdp4j:0.2.1'
+implementation 'com.github.drapostolos:rdp4j:0.3.0'
 ```
 
 ### Change Log
+
+**Version 0.3.0**
+
+See [release 0.3.0](https://github.com/drapostolos/rdp4j/releases/tag/rdp4j-0.3.0) 
+
 **Version 0.2.1**
 * New features, enhancements:  
     * Issue [#3 Making start()/stop() non-blocking](../issues/3) 
     * Issue [#13 Switch to gradle ](../issues/13)
 * Bugfixes: 
-    * Fixed issue [#9 DirectoryPoller exposed prematurely in BeforeStartEvent](../issues/9)
-    * Fixed issue [#8 DirectoryPoller hangs if stop() method called from within a Listener](../issues/8)
-    * Fixed issue [#7 Internal ExecutorService is never shutdown](../issues/7)
+    * Fixed issue [#9 DirectoryPoller exposed prematurely in BeforeStartEvent](https://github.com/drapostolos/rdp4j/pull/9)
+    * Fixed issue [#8 DirectoryPoller hangs if stop() method called from within a Listener](https://github.com/drapostolos/rdp4j/pull/8)
+    * Fixed issue [#7 Internal ExecutorService is never shutdown](https://github.com/drapostolos/rdp4j/pull/7)
 
 **
 **Version 0.0.8**
@@ -70,8 +77,11 @@ First version
 SLF4J is used as logging system. Clients needs to configure it according to: [SLF4J Manual](http://www.slf4j.org/manual.html#projectDep)
 
 ### FAQ
-Q: Can the current state of a DirectoryPoller be persisted? and later picked up be another DirectoryPoller instance (different JVM)?
-A: Yes, as of version 0.3.0
+**Q:** Can the current state of a DirectoryPoller be persisted? and later picked up be another DirectoryPoller instance (different JVM)?
+
+**A:** Yes, as of version 0.3.0. See these PRs for examples:
+* Add basic API to set/get start/end state of a DirectoryPoller. [#26](https://github.com/drapostolos/rdp4j/pull/26)
+* Added simple file persisting mechanism. [#27](https://github.com/drapostolos/rdp4j/pull/26)
 
 ## Usage Examples
 
@@ -393,10 +403,11 @@ Thanks [OhadR](https://github.com/OhadR) for this example!
 ### Default State Persister
 There is a defaullt persisting mechanism, that can persist the state of each `PolledDirectory` to file, which can later be used by another instance of the `DirectoryPoller` (in a different JVM for example).
 
-Usage Example:
-```java
+Usage Example See these PRs:
 
-``` 
+* Add basic API to set/get start/end state of a DirectoryPoller. [#26](https://github.com/drapostolos/rdp4j/pull/26)
+* Added simple file persisting mechanism. [#27](https://github.com/drapostolos/rdp4j/pull/26)
+
 
 ### HttpPolledDirectory
 Here is a real life implementation using HTTP to monitor a nexus repository.
