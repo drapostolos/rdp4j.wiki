@@ -81,7 +81,7 @@ SLF4J is used as logging system. Clients needs to configure it according to: [SL
 
 **A:** Yes, as of version 0.3.0. See these PRs for examples:
 * Add basic API to set/get start/end state of a DirectoryPoller. [#26](https://github.com/drapostolos/rdp4j/pull/26)
-* Added simple file persisting mechanism. [#27](https://github.com/drapostolos/rdp4j/pull/26)
+* Added simple file persisting mechanism. [#27](https://github.com/drapostolos/rdp4j/pull/27)
 
 ## Usage Examples
 
