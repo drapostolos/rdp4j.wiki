@@ -406,7 +406,7 @@ There is a defaullt persisting mechanism, that can persist the state of each `Po
 Usage Example See these PRs:
 
 * Add basic API to set/get start/end state of a DirectoryPoller. [#26](https://github.com/drapostolos/rdp4j/pull/26)
-* Added simple file persisting mechanism. [#27](https://github.com/drapostolos/rdp4j/pull/26)
+* Added simple file persisting mechanism. [#27](https://github.com/drapostolos/rdp4j/pull/27)
 
 
 ### HttpPolledDirectory
